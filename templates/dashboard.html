@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ReciboAI{% endblock %}
+{% block content %}
+
+<section class="grid md:grid-cols-3 gap-4 mb-6">
+  <div class="card p-4 md:col-span-2">
+    <h2 class="text-sm uppercase tracking-wide text-slate-400 mb-2">Enviar recibo</h2>
+    <form method="post" action="{{ url_for('upload_receipt') }}" enctype="multipart/form-data" id="upform">
+      <label class="drop block cursor-pointer" id="drop">
+        <input id="file" type="file" name="file" accept="image/*,application/pdf" class="hidden" required>
+        <div class="text-slate-300">
+          Arraste uma foto/PDF aqui ou <span style="color:#4ade80;text-decoration:underline">clique pra escolher</span>.
+        </div>
+        <div class="text-xs text-slate-500 mt-1">JPG, PNG, WEBP, PDF · até 16MB</div>
+        <div id="filename" class="text-xs text-slate-300 mt-2"></div>
+      </label>
+      <div class="flex justify-end mt-3">
+        <button class="btn btn-primary" type="submit">Processar</button>
+      </div>
+    </form>
+  </div>
+  <div class="card p-4">
+    <h2 class="text-sm uppercase tracking-wide text-slate-400 mb-2">Plano</h2>
+    <div class="text-2xl font-semibold">{{ user['plan']|upper }}</div>
+    <div class="text-sm text-slate-400 mt-1">
+      {{ user['recibos_mes'] or 0 }} recibos enviados este mês
+    </div>
+    {% if user['plan'] == 'free' %}
+      <form method="post" action="{{ url_for('upgrade') }}" class="mt-3">
+        <button class="btn btn-ghost w-full" type="submit">Upgrade pra Pro</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card p-4 mb-6">
+  <form method="get" action="{{ url_for('dashboard') }}" class="grid sm:grid-cols-4 gap-3 items-end">
+    <div>
+      <label class="text-xs text-slate-400">Mês</label>
+      <input class="input" type="month" name="month" value="{{ month }}">
+    </div>
+    <div class="sm:col-span-2">
+      <label class="text-xs text-slate-400">Buscar fornecedor / CNPJ</label>
+      <input class="input" type="text" name="q" value="{{ q }}" placeholder="ex.: uber, 12.345...">
+    </div>
+    <div class="flex gap-2">
+      <button class="btn btn-ghost flex-1" type="submit">Filtrar</button>
+      <a class="btn btn-primary flex-1" href="{{ url_for('export_csv', month=month) }}">CSV</a>
+    </div>
+  </form>
+</section>
+
+<section class="grid md:grid-cols-3 gap-4 mb-6">
+  <div class="card p-4 md:col-span-1">
+    <h3 class="text-sm uppercase tracking-wide text-slate-400 mb-3">Totais por categoria</h3>
+    {% if totals %}
+      <ul class="space-y-2">
+        {% for t in totals %}
+          <li class="flex justify-between text-sm">
+            <span>{{ t['name'] }}</span>
+            <span class="font-mono">{{ t['total']|brl }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="border-t border-[#23272d] mt-3 pt-3 flex justify-between text-sm">
+        <span class="text-slate-400">Total</span>
+        <span class="font-mono font-semibold">{{ grand_total|brl }}</span>
+      </div>
+    {% else %}
+      <div class="text-sm text-slate-500">Sem dados neste mês.</div>
+    {% endif %}
+  </div>
+
+  <div class="card p-4 md:col-span-2 overflow-x-auto">
+    <h3 class="text-sm uppercase tracking-wide text-slate-400 mb-3">Recibos</h3>
+    {% if receipts %}
+      <table class="w-full text-sm">
+        <thead class="text-slate-400 text-left">
+          <tr>
+            <th class="py-2">Data</th>
+            <th>Fornecedor</th>
+            <th>Categoria</th>
+            <th class="text-right">Valor</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for r in receipts %}
+          <tr class="border-t border-[#23272d]">
+            <td class="py-2">{{ r['issued_at'] or (r['created_at'][:10]) }}</td>
+            <td>{{ r['vendor'] or '—' }}</td>
+            <td><span class="badge">{{ r['category_name'] or 'Sem categoria' }}</span></td>
+            <td class="text-right font-mono">{{ r['total_cents']|brl }}</td>
+            <td class="text-right">
+              <a class="btn btn-ghost text-xs" href="{{ url_for('receipt_detail', rid=r['id']) }}">abrir</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="text-sm text-slate-500">Nenhum recibo neste período. Envie um acima.</div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  const drop = document.getElementById('drop');
+  const file = document.getElementById('file');
+  const filename = document.getElementById('filename');
+  ['dragenter','dragover'].forEach(ev =>
+    drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev =>
+    drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop', e => {
+    if (e.dataTransfer.files.length) {
+      file.files = e.dataTransfer.files;
+      filename.textContent = file.files[0].name;
+    }
+  });
+  file.addEventListener('change', () => {
+    filename.textContent = file.files[0] ? file.files[0].name : '';
+  });
+</script>
+{% endblock %}

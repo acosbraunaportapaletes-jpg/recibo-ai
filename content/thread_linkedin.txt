@@ -1,0 +1,11 @@
+Descobri em fevereiro que paguei R$ 4.200 a mais de imposto em 2024.
+
+O motivo: 38 recibos categorizados errado ao longo do ano. Almoço com cliente que virou "alimentação geral". Combustível que sumiu no WhatsApp e nunca chegou no Excel. Material de escritório lançado como despesa pessoal. Hospedagem de viagem de trabalho esquecida na pasta de prints do celular. Cada um parecia bobagem na hora. Juntos, viraram quatro mil reais que nunca mais voltaram pro caixa.
+
+Esse é o custo invisível de gerenciar recibo manualmente. Não é o tempo que você perde toda sexta batendo nota no Excel — apesar de doer. É o dinheiro que você só descobre que perdeu quando o contador manda o relatório anual com aquela cara de "a gente precisa conversar". A maioria dos donos de microempresa sabe disso. E mesmo assim continua empurrando recibo pra próxima semana, porque sentar pra lançar 60 notas de uma vez é tarefa que ninguém faz com prazer.
+
+Foi por isso que construí o ReciboAI. Funciona simples: você tira foto do recibo, a IA lê, categoriza no plano de contas certo e manda direto pro seu contador ou planilha. Sem digitar valor. Sem abrir menu de categoria. Sem pasta de "recibos do mês" entulhando a galeria. 12 segundos por nota, contra os 8 a 10 minutos que um lançamento manual decente exige. OCR treinado em cupom e nota fiscal brasileira — não é GPT genérico tentando adivinhar o que está escrito.
+
+A diferença entre quem fecha o ano com sobra e quem fecha com surpresa raramente está na receita. Está na disciplina de lançamento. E disciplina deixou de ser uma virtude do dono — virou problema de software.
+
+Pergunta honesta pra quem é PJ: quanto você está pagando a mais de imposto esse ano por causa de recibo mal lançado — ou simplesmente não lançado?

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Recibo #{{ r['id'] }} — ReciboAI{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <a href="{{ url_for('dashboard') }}" class="text-sm">← voltar</a>
+</div>
+
+<section class="grid md:grid-cols-2 gap-6">
+  <div class="card p-4">
+    <h2 class="text-sm uppercase tracking-wide text-slate-400 mb-3">Arquivo original</h2>
+    {% set ext = r['file_path'].rsplit('.',1)[-1]|lower %}
+    {% if ext in ['png','jpg','jpeg','webp','gif'] %}
+      <img src="{{ url_for('serve_file', relpath=r['file_path'].replace('\\\\','/')) }}"
+           alt="recibo" class="rounded-lg max-h-[480px] mx-auto">
+    {% else %}
+      <a class="btn btn-ghost"
+         href="{{ url_for('serve_file', relpath=r['file_path'].replace('\\\\','/')) }}"
+         target="_blank">Abrir arquivo</a>
+    {% endif %}
+    <div class="text-xs text-slate-500 mt-2">Status: {{ r['status'] }}</div>
+  </div>
+
+  <div class="card p-4">
+    <h2 class="text-sm uppercase tracking-wide text-slate-400 mb-3">Dados extraídos</h2>
+    <form method="post" action="{{ url_for('update_receipt', rid=r['id']) }}" class="space-y-3">
+      <div>
+        <label class="text-xs text-slate-400">Fornecedor</label>
+        <input class="input" name="vendor" value="{{ r['vendor'] or '' }}">
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-slate-400">CNPJ</label>
+          <input class="input" name="cnpj" value="{{ r['cnpj'] or '' }}">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Data</label>
+          <input class="input" type="date" name="issued_at" value="{{ r['issued_at'] or '' }}">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-slate-400">Valor (R$)</label>
+          <input class="input" name="total"
+                 value="{{ '%.2f'|format((r['total_cents'] or 0)/100) }}">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Categoria</label>
+          <select class="input" name="category_id">
+            <option value="">— sem categoria —</option>
+            {% for c in categories %}
+              <option value="{{ c['id'] }}" {% if r['category_id'] == c['id'] %}selected{% endif %}>
+                {{ c['name'] }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-between items-center">
+        <button class="btn btn-primary" type="submit">Salvar</button>
+        <button class="btn btn-ghost text-red-300"
+                hx-post="{{ url_for('delete_receipt', rid=r['id']) }}"
+                hx-confirm="Excluir este recibo?"
+                type="button">Excluir</button>
+      </div>
+    </form>
+
+    {% if items %}
+      <div class="border-t border-[#23272d] mt-5 pt-4">
+        <h3 class="text-sm uppercase tracking-wide text-slate-400 mb-2">Itens</h3>
+        <ul class="space-y-1 text-sm">
+          {% for it in items %}
+            <li class="flex justify-between">
+              <span>{{ it['description'] or '—' }}</span>
+              <span class="font-mono">{{ it['amount_cents']|brl }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

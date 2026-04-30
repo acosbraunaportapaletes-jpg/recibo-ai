@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}ReciboAI — foto entra, lançamento sai{% endblock %}
+{% block content %}
+<section class="grid md:grid-cols-2 gap-8 items-start">
+  <div>
+    <h1 class="text-4xl font-bold leading-tight">
+      Foto do recibo entra,<br>
+      <span style="color:#4ade80">lançamento categorizado sai.</span>
+    </h1>
+    <p class="mt-4 text-slate-300">
+      Pra PJ que odeia planilha. Sobe o recibo, a IA extrai fornecedor,
+      CNPJ, data, valor e já joga na categoria contábil certa.
+      No fim do mês: CSV pronto pro contador.
+    </p>
+    <ul class="mt-6 space-y-2 text-slate-300">
+      <li>✓ Extração via IA (Claude Vision)</li>
+      <li>✓ Categorização automática que aprende com você</li>
+      <li>✓ Export CSV/Excel pronto pro contador</li>
+      <li>✓ Plano Free: 10 recibos/mês</li>
+    </ul>
+  </div>
+
+  <div class="card p-6 space-y-6">
+    <div>
+      <h2 class="text-xl font-semibold mb-3">Criar conta</h2>
+      <form method="post" action="{{ url_for('signup') }}" class="space-y-3">
+        <input class="input" type="email" name="email" placeholder="seu@email.com" required>
+        <input class="input" type="password" name="password" placeholder="senha (6+)" minlength="6" required>
+        <button class="btn btn-primary w-full" type="submit">Começar grátis</button>
+      </form>
+    </div>
+    <div class="border-t border-[#23272d] pt-6">
+      <h2 class="text-sm uppercase tracking-wide text-slate-400 mb-3">Já tem conta?</h2>
+      <form method="post" action="{{ url_for('login') }}" class="space-y-3">
+        <input class="input" type="email" name="email" placeholder="email" required>
+        <input class="input" type="password" name="password" placeholder="senha" required>
+        <button class="btn btn-ghost w-full" type="submit">Entrar</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

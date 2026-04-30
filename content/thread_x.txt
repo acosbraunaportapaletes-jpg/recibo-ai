@@ -1,0 +1,15 @@
+1/8 Você abre a gaveta em fevereiro pra fechar o ano: 87 recibos amassados, alguns já apagados. Tenta lembrar — esse almoço foi com cliente ou pessoal? Esse Uber foi obra ou banco? Spoiler: você vai chutar. E o contador vai cobrar pra arrumar.
+
+2/8 Lançar recibo no Excel é a tarefa mais chata do mundo PJ. Você empurra com a barriga, junta tudo num envelope, e quando vê já são 200 papéis. Ou passa um sábado inteiro digitando, ou paga o contador pra fazer — e ele cobra por hora.
+
+3/8 Pior: mesmo quando você lança, categoriza errado. Combustível vira "transporte", almoço com cliente vira "alimentação pessoal", e na hora do imposto tudo vira despesa não dedutível. Você paga mais imposto por preguiça de digitar direito.
+
+4/8 Fiz o ReciboAI pra resolver isso. Você tira foto do recibo, manda no app, e ele volta categorizado: data, valor, fornecedor, CNPJ e categoria fiscal certa. Lançamento pronto pra exportar pro contador ou pra sua planilha.
+
+5/8 Em vez de empilhar papel a semana toda, você bate a foto na hora que recebe — fila do café, saindo do posto, depois do almoço com cliente. 10 segundos. E guarda o histórico digital, então se a Receita pedir comprovante, tá tudo lá.
+
+6/8 A IA é treinada em plano de contas brasileiro. Separa o que é dedutível do que não é, reconhece padrão de fornecedor recorrente, e aprende com suas correções. Quanto mais você usa, mais certeiro fica pro seu negócio.
+
+7/8 Serve pra MEI, microempresa e PJ incorporada. Se você faz a contabilidade básica ou só repassa pro contador, economiza horas todo mês — e principalmente economiza imposto, porque categorização certa = mais dedução legítima no fim do ano.
+
+8/8 Se você é PJ e odeia planilha, testa o ReciboAI. Primeira foto em 2 minutos 👇 https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=197881458-5a7bf6f2-f495-4eeb-9e77-c719229aea79

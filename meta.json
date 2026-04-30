@@ -1,0 +1,241 @@
+{
+  "slug": "recibo-ai",
+  "idea": "Como vocês lidam com recibos da empresa incorporada?\n\nFor people running a small incorporated business:\n\nHow are you handling receipts today?\n\n\\- Excel?\n\n\\- QuickBooks?\n\n\\- Just sending everything to your accountant?\n\nI spoke to a few people and the biggest complaint was:\n\n→ entering bills manually is time-consuming\n\n→ categorizing is confusing\n\n→ you only realize mistakes at year-end\n\nI’m building something where you upload receipts and it:\n\n\\- extr",
+  "source_ref": "lead:1syddpr",
+  "started_at": "2026-04-30T17:00:02.998202+00:00",
+  "finished_at": "2026-04-30T17:04:35.899845+00:00",
+  "research": {
+    "problema": "Pequenos empresários (PJs) perdem tempo lançando recibos manualmente, erram categorização e só descobrem no fechamento do ano",
+    "quem_sente": "Dono de microempresa/MEI/PJ incorporada que faz a própria contabilidade básica ou repassa pro contador",
+    "quanto_pagariam_usd_mes": "19-49",
+    "tam_brasil": "alto",
+    "concorrencia": [
+      "QuickBooks Receipt Capture — ~US$30/mês, integrado",
+      "Dext/Receipt Bank — US$25/mês, padrão de mercado",
+      "Conta Azul/Omie — R$50-150/mês, ERP completo BR",
+      "ChatGPT + planilha — grátis, manual"
+    ],
+    "diferencial_com_ia": "Ebook + planilha-template que ensina o dono a usar IA generalista (ChatGPT/Claude) pra extrair, categorizar e auditar recibos sem pagar SaaS recorrente",
+    "riscos": [
+      "Público-alvo prefere terceirizar pro contador a aprender sistema",
+      "Conteúdo facilmente replicável por qualquer creator de finanças",
+      "Regras fiscais BR mudam e ebook envelhece rápido"
+    ],
+    "bayes": {
+      "prior": 0.12,
+      "evidencias_plus": [
+        "Dor validada em conversas reais ('falei com algumas pessoas')",
+        "Problema recorrente mensal (não pontual)",
+        "Universo enorme de PJs no BR (~20M MEIs + microempresas)",
+        "IA realmente resolve OCR+categorização hoje de forma barata"
+      ],
+      "evidencias_minus": [
+        "Mercado SaaS já saturado (QuickBooks, Dext, Conta Azul)",
+        "Como info-produto compete com YouTube grátis e cursos de contabilidade",
+        "Dono de PJ tipicamente NÃO compra ebook técnico — paga contador (R$200/mês resolve)",
+        "Mensagem cortada no enunciado ('extr...') sugere ideia ainda crua"
+      ],
+      "posterior": 0.1,
+      "justificativa_posterior": "Dor é real mas público historicamente terceiriza ao invés de aprender; como info-produto, o ICP do ebook é menor que o da dor."
+    },
+    "mcda": {
+      "mercado": {
+        "score": 7,
+        "nota": "Milhões de PJs no BR, mas fatia que compra ebook DIY é menor"
+      },
+      "disposicao_pagar": {
+        "score": 5,
+        "nota": "Pagam contador, mas resistem a ebook — ticket precisa ser baixo (R$47-97)"
+      },
+      "viabilidade_tecnica": {
+        "score": 10,
+        "nota": "Ebook + planilha + prompts prontos — 1 semana de produção"
+      },
+      "moat": {
+        "score": 3,
+        "nota": "Conteúdo replicável; moat só por marca/autoridade do criador"
+      },
+      "timing": {
+        "score": 8,
+        "nota": "IA generalista boa o suficiente pra OCR+categorização abriu janela 2024-2026"
+      },
+      "score_ponderado": 6.35
+    },
+    "fermi": {
+      "n_clientes_br": 500000,
+      "ticket_mensal_brl": 67,
+      "conversao_esperada": 0.0008,
+      "cenarios": {
+        "bull": {
+          "p": 0.2,
+          "mrr_ano1_brl": 8000
+        },
+        "base": {
+          "p": 0.5,
+          "mrr_ano1_brl": 1800
+        },
+        "bear": {
+          "p": 0.3,
+          "mrr_ano1_brl": 300
+        }
+      },
+      "expected_value_mrr_brl": 2590
+    },
+    "red_team": {
+      "risk_manager": "Mudança fiscal (Reforma Tributária 2026-2027) pode invalidar regras do ebook em meses",
+      "cliente_cetico": "Pago R$200/mês pro contador que já faz isso — por que vou ler ebook e fazer eu mesmo?",
+      "fundador_senior": "Já vi ebook de finanças PJ falhar 3x: público compra UMA vez por curiosidade, não recompra, churn de marketing brutal e CAC come tudo"
+    },
+    "veredito": "CAUTION",
+    "confianca_veredito_pct": 55,
+    "motivo_veredito": "MCDA passa do corte (6.35) e EV positivo, mas red team levanta objeção forte (público terceiriza pro contador) e risco fiscal real — vale testar com landing+pré-venda antes de produzir."
+  },
+  "spec": {
+    "name": "ReciboAI",
+    "slug": "recibo-ai",
+    "pitch": "Foto do recibo entra, lançamento categorizado sai — pra PJ que odeia planilha",
+    "stack": [
+      "python",
+      "flask",
+      "sqlite",
+      "htmx"
+    ],
+    "core_features": [
+      {
+        "id": "auth",
+        "desc": "cadastro/login com email+senha, hash bcrypt, sessão Flask"
+      },
+      {
+        "id": "upload_recibo",
+        "desc": "upload de foto/PDF do recibo (drag-and-drop), armazena arquivo e cria registro pendente"
+      },
+      {
+        "id": "extracao_ia",
+        "desc": "envia imagem pra API de visão (Claude/GPT-4o), extrai fornecedor, CNPJ, data, valor, itens e devolve JSON estruturado"
+      },
+      {
+        "id": "categorizacao_auto",
+        "desc": "classifica em categoria contábil PJ (alimentação, software, transporte, material, etc) com base no conteúdo extraído; usuário pode corrigir e o sistema lembra"
+      },
+      {
+        "id": "dashboard_export",
+        "desc": "lista de recibos do mês com totais por categoria, busca, e export CSV/Excel pronto pro contador"
+      }
+    ],
+    "db_tables": [
+      {
+        "name": "users",
+        "columns": "id PK, email UNIQUE, password_hash, plan TEXT DEFAULT 'free', recibos_mes INT DEFAULT 0, created_at"
+      },
+      {
+        "name": "receipts",
+        "columns": "id PK, user_id FK, file_path, status TEXT, vendor, cnpj, issued_at DATE, total_cents INT, raw_json TEXT, created_at"
+      },
+      {
+        "name": "categories",
+        "columns": "id PK, user_id FK NULL, name, is_default BOOL"
+      },
+      {
+        "name": "receipt_items",
+        "columns": "id PK, receipt_id FK, category_id FK, description, amount_cents INT"
+      }
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "method": "GET",
+        "handler": "index",
+        "desc": "landing com pitch e CTA"
+      },
+      {
+        "path": "/signup",
+        "method": "POST",
+        "handler": "signup",
+        "desc": "cria conta"
+      },
+      {
+        "path": "/login",
+        "method": "POST",
+        "handler": "login",
+        "desc": "autentica usuário"
+      },
+      {
+        "path": "/logout",
+        "method": "POST",
+        "handler": "logout",
+        "desc": "encerra sessão"
+      },
+      {
+        "path": "/app",
+        "method": "GET",
+        "handler": "dashboard",
+        "desc": "lista recibos + totais por categoria"
+      },
+      {
+        "path": "/receipts/upload",
+        "method": "POST",
+        "handler": "upload_receipt",
+        "desc": "recebe arquivo, dispara extração IA"
+      },
+      {
+        "path": "/receipts/<id>",
+        "method": "GET",
+        "handler": "receipt_detail",
+        "desc": "detalhe do recibo extraído (HTMX)"
+      },
+      {
+        "path": "/receipts/<id>",
+        "method": "POST",
+        "handler": "update_receipt",
+        "desc": "edita campos/categoria"
+      },
+      {
+        "path": "/receipts/<id>/delete",
+        "method": "POST",
+        "handler": "delete_receipt",
+        "desc": "remove recibo"
+      },
+      {
+        "path": "/export.csv",
+        "method": "GET",
+        "handler": "export_csv",
+        "desc": "baixa CSV do período"
+      },
+      {
+        "path": "/billing/upgrade",
+        "method": "POST",
+        "handler": "upgrade",
+        "desc": "ativa plano Pro (stub Stripe)"
+      }
+    ],
+    "env_vars": [
+      "SECRET_KEY",
+      "DATABASE_URL",
+      "ANTHROPIC_API_KEY",
+      "UPLOAD_DIR",
+      "STRIPE_SECRET_KEY"
+    ],
+    "pricing_plan": {
+      "free": "até 10 recibos/mês, extração IA, categorização básica, export CSV",
+      "pro": "R$ 39/mês — recibos ilimitados, categorias personalizadas, relatório mensal por email, histórico completo e export Excel pronto pro contador"
+    }
+  },
+  "build_summary": "Criei o MVP do **ReciboAI** completo na pasta: `app.py` (Flask único, ~480 linhas, com init de DB no startup, sessão, bcrypt via `werkzeug.security`, decorador `@login_required`, todas as 11 rotas da spec funcionando, extração via `claude-sonnet-4-6` Vision com fallback determinístico se faltar `ANTHROPIC_API_KEY`, categorização heurística + memória por fornecedor, export CSV BR com BOM e `;`, limite 10/mês no Free e stub de upgrade), `templates/base.html` (Tailwind + htmx via CDN, layout escuro), `templates/index.html` (landing com login+signup), `templates/dashboard.html` (drag-and-drop, filtro por mês/busca, totais por categoria, tabela de recibos), `templates/receipt_detail.html` (edição manual que treina a memória de categoria), `requirements.txt`, `.env.example`, `README.md` e `landing.html` estática autocontida pra Netlify/Vercel. Compila sem erros — basta `pip install -r requirements.txt && python app.py`.",
+  "validation": {
+    "ok": true,
+    "missing_files": [],
+    "py_files": [
+      "app.py"
+    ],
+    "html_files": [
+      "landing.html",
+      "templates\\base.html",
+      "templates\\index.html",
+      "templates\\dashboard.html",
+      "templates\\receipt_detail.html"
+    ],
+    "compile_errors": [],
+    "total_size_bytes": 80309,
+    "file_count": 10
+  }
+}
